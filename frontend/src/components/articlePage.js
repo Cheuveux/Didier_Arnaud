@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import BackLink from "../utils/backLink";
 import { ShareButton } from "./ShareButton";
 import Seo from "./SEO/SEO";
+import { getBackgroundForCategory } from "../categoryBackgrounds";
 import './articlePage.css';
 
 function renderTextWithFootnoteLinks(text, blockIndex, childIndex) {
@@ -61,8 +63,10 @@ export default function ArticlePage() {
 	// Ajouter le blur sur les pages d'articles
 	useEffect(() => {
 		document.body.classList.add("blur-bg");
+		document.body.classList.add("article-page-bg");
 		return () => {
 			document.body.classList.remove("blur-bg");
+			document.body.classList.remove("article-page-bg");
 		};
 	}, []);
 
@@ -78,7 +82,12 @@ export default function ArticlePage() {
 				return res.json();
 			})
 			.then((data) => {
-				setPost(data.data);
+				const article = data.data;
+				setPost(article);
+				document.body.style.setProperty(
+					'--bg-image',
+					`url(${getBackgroundForCategory(article.category?.Name || article.category?.name)})`
+				);
 				setIsLoading(false);
 			})
 			.catch((err) => {
@@ -102,9 +111,7 @@ export default function ArticlePage() {
 				type="articles"
 			/>
 			
-			<div className="back_link">
-				<Link to="/">← Retour</Link>
-			</div>
+			<BackLink />
 			<div className="article_page_header">
 				<h1 className="article_page_title">{post.Titre}</h1>
 			<div className="article_page_meta">

@@ -33,7 +33,7 @@
 }
 .article_sommaire_link:hover
 {
-	border-bottom: solid rgb(69, 156, 148) 3px;
+	border-bottom: solid var(--hover-color) 3px;
 }
 .sommaire--article_title {
 	margin: 0;
@@ -66,5 +66,7 @@
 @media screen and (max-width: 650px) {
 	.sommaire_title {
 		font-size: 	3rem;
+		width: 95%;
+		letter-spacing: 0px;
 	}
 }
